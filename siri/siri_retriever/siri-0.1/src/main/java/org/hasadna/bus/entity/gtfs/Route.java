@@ -3,15 +3,23 @@ package org.hasadna.bus.entity.gtfs;
 import org.hasadna.bus.service.gtfs.DepartureTimes;
 
 public class Route {
+
     public String routeId;
+
     public String agencyId;
+
     public String routeShortName;
+
     public String routeLongName;
+
     public String routeDesc;
+
     public String lastStopCode;
+
     public DepartureTimes departureTimes;
 
     public String routeType = "";
+
     public String routeColor = "";
 
     public Route(String routeId, String agencyId, String routeShortName, String routeLongName, String routeDesc) {
@@ -25,16 +33,10 @@ public class Route {
 
     @Override
     public String toString() {
-        return "Route{" +
-                "routeId='" + routeId + '\'' +
-                ", agencyId='" + agencyId + '\'' +
-                ", routeShortName='" + routeShortName + '\'' +
-                ", routeLongName='" + routeLongName + '\'' +
-                ", routeDesc='" + routeDesc + '\'' +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMakat() {
-        return routeDesc.substring(0, 5);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

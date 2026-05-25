@@ -7,26 +7,19 @@ import java.util.stream.Stream;
 
 /**
  * @author Aviv Sela
- *
  */
 public class CalendarCrud extends AbstractFileCrud<Calendar> {
 
-	public CalendarCrud(Path file) throws IOException {
-		super(file);
-	}
+    public CalendarCrud(Path file) throws IOException {
+        super(file);
+    }
 
-	@Override
-	Calendar parseLine(String string) {
-		return BaseCalendar.parse(string);
-	}
+    @Override
+    Calendar parseLine(String string) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Stream<Calendar> getRelevantCalendarItems(LocalDate currentDate) throws IOException {
-
-		return ReadAll().filter(c -> c.getStartDate()
-				.compareTo(currentDate) < 0)
-				.filter(c -> c.getEndDate()
-						.compareTo(currentDate) > 0)
-				.filter(c -> c.isDayValid(currentDate.getDayOfWeek()));
-	}
-
+    public Stream<Calendar> getRelevantCalendarItems(LocalDate currentDate) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

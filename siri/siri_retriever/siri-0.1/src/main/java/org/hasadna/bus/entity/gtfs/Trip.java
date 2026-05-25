@@ -1,10 +1,15 @@
 package org.hasadna.bus.entity.gtfs;
 
 public class Trip {
+
     public String tripId;
+
     public String serviceId;
+
     public String routeId;
+
     public String directionId;
+
     public String shapeId;
 
     public Trip(String tripId, String serviceId, String routeId, String directionId, String shapeId) {
@@ -17,12 +22,6 @@ public class Trip {
 
     @Override
     public String toString() {
-        return "Trip{" +
-                "tripId='" + tripId + '\'' +
-                ", serviceId='" + serviceId + '\'' +
-                ", routeId='" + routeId + '\'' +
-                ", directionId='" + directionId + '\'' +
-                ", shapeId='" + shapeId + '\'' +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

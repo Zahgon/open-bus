@@ -10,78 +10,57 @@ import java.util.List;
 
 /**
  * @author Aviv Sela
- *
  */
 public class BaseCalendar implements Calendar {
 
-	private ServiceId serviceId;
-	private EnumSet<DayOfWeek> validDays;
-	private LocalDate startDate;
-	private LocalDate endDate;
+    private ServiceId serviceId;
 
-	static DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("yyyyMMdd");
+    private EnumSet<DayOfWeek> validDays;
 
-	public static BaseCalendar parse(String csvRow) {
+    private LocalDate startDate;
 
-		List<String> fields = Arrays.asList(csvRow.split(",", -1));
+    private LocalDate endDate;
 
-		if (fields.size() != 10) {
-			throw new IllegalArgumentException("Calendar CSV row Should contains 10 fields");
-		}
+    static DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("yyyyMMdd");
 
-		Iterator<String> fieldsIter = fields.iterator();
+    public static BaseCalendar parse(String csvRow) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		ServiceId serviceId = new ServiceId(fieldsIter.next());
-		EnumSet<DayOfWeek> validDays = EnumSet.noneOf(DayOfWeek.class);
-		for (DayOfWeek day : Arrays.asList(DayOfWeek.SUNDAY, DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY,
-				DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY)) {
-			if (fieldsIter.next()
-					.equals("1")) {
-				validDays.add(day);
-			}
-		}
+    public BaseCalendar(ServiceId serviceId, EnumSet<DayOfWeek> validDays, LocalDate startDate, LocalDate endDate) {
+        this.serviceId = serviceId;
+        this.validDays = validDays;
+        this.startDate = startDate;
+        this.endDate = endDate;
+    }
 
-		LocalDate startDate = LocalDate.parse(fieldsIter.next(), dateFormat);
-		LocalDate endDate = LocalDate.parse(fieldsIter.next(), dateFormat);
-		return new BaseCalendar(serviceId, validDays, startDate, endDate);
-	}
+    @Override
+    public ServiceId getServiceId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public BaseCalendar(ServiceId serviceId, EnumSet<DayOfWeek> validDays, LocalDate startDate, LocalDate endDate) {
-		this.serviceId = serviceId;
-		this.validDays = validDays;
-		this.startDate = startDate;
-		this.endDate = endDate;
-	}
+    @Override
+    public EnumSet<DayOfWeek> getValidDays() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ServiceId getServiceId() {
-		return serviceId;
-	}
+    @Override
+    public boolean isDayValid(DayOfWeek day) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public EnumSet<DayOfWeek> getValidDays() {
-		return validDays;
-	}
+    @Override
+    public LocalDate getStartDate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean isDayValid(DayOfWeek day) {
-		return validDays.contains(day);
-	}
+    @Override
+    public LocalDate getEndDate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public LocalDate getStartDate() {
-		return startDate;
-	}
-
-	@Override
-	public LocalDate getEndDate() {
-		return endDate;
-	}
-
-	@Override
-	public String toString() {
-		return "BaseCalendar [serviceId=" + serviceId + ", validDays=" + validDays + ", startDate=" + startDate
-				+ ", endDate=" + endDate + "]";
-	}
-
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

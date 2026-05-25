@@ -5,104 +5,92 @@ import java.util.Iterator;
 
 public class BaseStop implements Stop {
 
-	int stopId;
-	int stopCode;
-	String stopName;
-	String stopDesc;
-	double stopLat;
-	double stopLon;
-	int locationType;
-	int parentStation;
-	int zoneId;
+    int stopId;
 
-	static Stop Parse(String csvRow) {
+    int stopCode;
 
-		Iterator<String> iter = Arrays.asList(csvRow.split(",", -1)).iterator();
+    String stopName;
 
-		int stopId = strToInt(iter.next());
-		int stopCode = strToInt(iter.next());
-		String stopName = iter.next();
-		String stopDesc = iter.next();
-		double stopLat = Double.valueOf(iter.next());
-		double stopLon = Double.valueOf(iter.next());
-		int locationType = strToInt(iter.next());
-		int parentStation = strToInt(iter.next());
-		int zoneId = strToInt(iter.next());
-		return new BaseStop(stopId, stopCode, stopName, stopDesc, stopLat, stopLon, locationType, parentStation,
-				zoneId);
-	}
+    String stopDesc;
 
-	private static int strToInt(String str) {
-		return str.isEmpty() ? 0 : Integer.valueOf(str);
-	}
+    double stopLat;
 
-	public BaseStop(int stopId, int stopCode, String stopName, String stopDesc, double stopLat, double stopLon,
-			int locationType, int parentStation, int zoneId) {
-		super();
-		this.stopId = stopId;
-		this.stopCode = stopCode;
-		this.stopName = stopName;
-		this.stopDesc = stopDesc;
-		this.stopLat = stopLat;
-		this.stopLon = stopLon;
-		this.locationType = locationType;
-		this.parentStation = parentStation;
-		this.zoneId = zoneId;
-	}
+    double stopLon;
 
-	@Override
-	public int getStopId() {
-		return stopId;
-	}
+    int locationType;
 
-	@Override
-	public int getStopCode() {
-		return stopCode;
-	}
+    int parentStation;
 
-	@Override
-	public String getStopName() {
-		return stopName;
-	}
+    int zoneId;
 
-	@Override
-	public String getStopDesc() {
-		return stopDesc;
-	}
+    static Stop Parse(String csvRow) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public double getStopLat() {
-		return stopLat;
-	}
+    private static int strToInt(String str) {
+        return str.isEmpty() ? 0 : Integer.valueOf(str);
+    }
 
-	@Override
-	public double getStopLon() {
-		return stopLon;
-	}
+    public BaseStop(int stopId, int stopCode, String stopName, String stopDesc, double stopLat, double stopLon, int locationType, int parentStation, int zoneId) {
+        super();
+        this.stopId = stopId;
+        this.stopCode = stopCode;
+        this.stopName = stopName;
+        this.stopDesc = stopDesc;
+        this.stopLat = stopLat;
+        this.stopLon = stopLon;
+        this.locationType = locationType;
+        this.parentStation = parentStation;
+        this.zoneId = zoneId;
+    }
 
-	@Override
-	public int getLocationType() {
-		return locationType;
-	}
+    @Override
+    public int getStopId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int getParentStation() {
-		return parentStation;
-	}
+    @Override
+    public int getStopCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int getZoneId() {
-		return zoneId;
-	}
+    @Override
+    public String getStopName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return "BaseStop [stopId=" + stopId + ", stopCode=" + stopCode + ", stopName=" + stopName + ", stopDesc="
-				+ stopDesc + ", stopLat=" + stopLat + ", stopLon=" + stopLon + ", locationType=" + locationType
-				+ ", parentStation=" + parentStation + ", zoneId=" + zoneId + "]";
-	}
+    @Override
+    public String getStopDesc() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public double getStopLat() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	
-	
+    @Override
+    public double getStopLon() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getLocationType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getParentStation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getZoneId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

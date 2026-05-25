@@ -5,7 +5,6 @@ import org.hasadna.bus.service.Command;
 import org.hasadna.bus.service.SchedulingData;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.StringReader;
@@ -16,18 +15,7 @@ public class PersistSchedulingData {
 
     protected final static Logger logger = LoggerFactory.getLogger("console");
 
-
-    public static void main(String args[]) {
-        ObjectMapper mapper = new ObjectMapper();
-        String content = "{ \n" +
-                "  \"data\" : [ {\"stopCode\" : \"20594\"} ] }";
-        try {
-            SchedulingData data = mapper.readValue(new StringReader(content), SchedulingData.class);
-            logger.info("read data: {}", data);
-            List<Command> list = data.data;
-            logger.info("list has {} elements", list.size());
-        } catch (IOException e) {
-            logger.error("error during reading data file", e);
-        }
+    public static void main(String[] args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

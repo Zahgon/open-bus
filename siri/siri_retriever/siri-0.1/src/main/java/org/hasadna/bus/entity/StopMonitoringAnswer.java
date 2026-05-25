@@ -1,7 +1,6 @@
 package org.hasadna.bus.entity;
 
 import uk.org.siri.siri.*;
-
 import javax.xml.bind.annotation.*;
 import java.util.List;
 
@@ -21,48 +20,46 @@ public class StopMonitoringAnswer extends AbstractServiceDeliveryStructure {
     @XmlElement(name = "Status", namespace = "http://www.siri.org.uk/siri")
     Boolean status;
 
-    @XmlElement(name="StopMonitoringDelivery", namespace = "http://www.siri.org.uk/siri")
+    @XmlElement(name = "StopMonitoringDelivery", namespace = "http://www.siri.org.uk/siri")
     List<StopMonitoringDeliveryStructure> stopMonitoringDelivery;
 
-
     public ParticipantRefStructure getProducerRef() {
-        return producerRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProducerRef(ParticipantRefStructure producerRef) {
-        this.producerRef = producerRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageQualifierStructure getResponseMessageIdentifier() {
-        return responseMessageIdentifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResponseMessageIdentifier(MessageQualifierStructure responseMessageIdentifier) {
-        this.responseMessageIdentifier = responseMessageIdentifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageRefStructure getRequestMessageRef() {
-        return requestMessageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestMessageRef(MessageRefStructure requestMessageRef) {
-        this.requestMessageRef = requestMessageRef;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStatus(Boolean status) {
-        this.status = status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public List<StopMonitoringDeliveryStructure> getStopMonitoringDelivery() {
-        return stopMonitoringDelivery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStopMonitoringDelivery(List<StopMonitoringDeliveryStructure> stopMonitoringDelivery) {
-        this.stopMonitoringDelivery = stopMonitoringDelivery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

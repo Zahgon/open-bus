@@ -5,18 +5,15 @@ import java.nio.file.Path;
 
 /**
  * @author Evyatar
- *
  */
 public class RoutesCrud extends AbstractFileCrud<Route> {
 
-	public RoutesCrud(Path file) throws IOException {
-		super(file);
-	}
+    public RoutesCrud(Path file) throws IOException {
+        super(file);
+    }
 
-	@Override
-	Route parseLine(String string) {
-		return BaseRoute.parse(string);
-	}
-
-
+    @Override
+    Route parseLine(String string) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

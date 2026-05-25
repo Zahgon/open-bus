@@ -1,15 +1,25 @@
 package org.hasadna.bus.entity.gtfs;
 
 public class Calendar {
+
     public String serviceId;
+
     public String startDate;
+
     public String endDate;
+
     public boolean sunday;
+
     public boolean monday;
+
     public boolean tuesday;
+
     public boolean wednesday;
+
     public boolean thursday;
+
     public boolean friday;
+
     public boolean saturday;
 
     public Calendar(String serviceId, String startDate, String endDate, boolean sunday, boolean monday, boolean tuesday, boolean wednesday, boolean thursday, boolean friday, boolean saturday) {
@@ -27,17 +37,6 @@ public class Calendar {
 
     @Override
     public String toString() {
-        return "Calendar{" +
-                "serviceId='" + serviceId + '\'' +
-                ", startDate='" + startDate + '\'' +
-                ", endDate='" + endDate + '\'' +
-                (sunday? ", Sunday" : "") +
-                (monday? ", Monday" : "") +
-                (tuesday? ", Tuesday" : "") +
-                (wednesday? ", Wednesday" : "") +
-                (thursday? ", Thursday" : "") +
-                (friday? ", Friday" : "") +
-                (saturday? ", Saturday" : "") +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

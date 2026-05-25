@@ -6,7 +6,6 @@
 // schema.
 // Generated on: 2010.11.14 at 03:28:36 PM PST
 //
-
 package eu.datex2.schema._1_0._1_0;
 
 import javax.xml.bind.annotation.XmlAccessType;
@@ -18,11 +17,11 @@ import javax.xml.bind.annotation.XmlValue;
 /**
  * <p>
  * Java class for Date complex type.
- * 
+ *
  * <p>
  * The following schema fragment specifies the expected content contained within
  * this class.
- * 
+ *
  * <pre>
  * &lt;complexType name="Date">
  *   &lt;simpleContent>
@@ -31,35 +30,30 @@ import javax.xml.bind.annotation.XmlValue;
  *   &lt;/simpleContent>
  * &lt;/complexType>
  * </pre>
- * 
- * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "Date", propOrder = {"value"})
+@XmlType(name = "Date", propOrder = { "value" })
 public class Date {
 
-  @XmlValue
-  @XmlSchemaType(name = "date")
-  protected java.util.Date value;
+    @XmlValue
+    @XmlSchemaType(name = "date")
+    protected java.util.Date value;
 
-  /**
-   * Gets the value of the value property.
-   * 
-   * @return possible object is {@link Date }
-   * 
-   */
-  public java.util.Date getValue() {
-    return value;
-  }
+    /**
+     * Gets the value of the value property.
+     *
+     * @return possible object is {@link Date }
+     */
+    public java.util.Date getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Sets the value of the value property.
-   * 
-   * @param value allowed object is {@link Date }
-   * 
-   */
-  public void setValue(java.util.Date value) {
-    this.value = value;
-  }
-
+    /**
+     * Sets the value of the value property.
+     *
+     * @param value allowed object is {@link Date }
+     */
+    public void setValue(java.util.Date value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

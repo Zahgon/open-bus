@@ -11,21 +11,21 @@ public class GetStopMonitoringServiceResponse {
     StopMonitoringAnswer answer;
 
     @XmlTransient
-    private String xmlContent ;
+    private String xmlContent;
 
     public StopMonitoringAnswer getAnswer() {
-        return answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAnswer(StopMonitoringAnswer answer) {
-        this.answer = answer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getXmlContent() {
-        return xmlContent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setXmlContent(String xmlContent) {
-        this.xmlContent = xmlContent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,24 +9,19 @@ import java.util.stream.Stream;
 
 /**
  * @author Aviv Sela
- *
  */
 public class StopTimesCrud extends AbstractFileCrud<StopTime> {
 
-	public StopTimesCrud(Path file) throws IOException {
-		super(file);
-	}
+    public StopTimesCrud(Path file) throws IOException {
+        super(file);
+    }
 
-	@Override
-	StopTime parseLine(String string) {
-		return BaseStopTime.parse(string);
-	}
+    @Override
+    StopTime parseLine(String string) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Stream<StopTime> getRelevantStopTimeItems() throws IOException {
-		return ReadAll().collect(Collectors.groupingBy(StopTime::getTripId, Collectors
-				.collectingAndThen(Collectors.maxBy(Comparator.comparing(StopTime::getStopSequence)), Optional::get)))
-				.values()
-				.stream();
-	}
-
+    public Stream<StopTime> getRelevantStopTimeItems() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

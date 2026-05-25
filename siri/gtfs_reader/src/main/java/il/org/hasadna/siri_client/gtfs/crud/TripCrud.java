@@ -5,17 +5,15 @@ import java.nio.file.Path;
 
 /**
  * @author Aviv Sela
- *
  */
 public class TripCrud extends AbstractFileCrud<Trip> {
 
-	public TripCrud(Path file) throws IOException {
-		super(file);
-	}
+    public TripCrud(Path file) throws IOException {
+        super(file);
+    }
 
-	@Override
-	Trip parseLine(String string) {
-		return BaseTrip.parse(string);
-	}
-
+    @Override
+    Trip parseLine(String string) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

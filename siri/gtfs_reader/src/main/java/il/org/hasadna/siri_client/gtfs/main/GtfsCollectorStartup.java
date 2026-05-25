@@ -9,29 +9,24 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 public class GtfsCollectorStartup {
-  private static final String SPRING_APPLICATION_CONTEXT_FILENAME = "applicationContext.xml";
-  private static final String SERVICE_NAME = "gtfs-collector";
 
-  private static Logger logger = LoggerFactory.getLogger(GtfsCollectorStartup.class);
+    private static final String SPRING_APPLICATION_CONTEXT_FILENAME = "applicationContext.xml";
 
+    private static final String SERVICE_NAME = "gtfs-collector";
 
+    private static Logger logger = LoggerFactory.getLogger(GtfsCollectorStartup.class);
 
-  private static LocalDate date;
+    private static LocalDate date;
 
-  private static GtfsCrud gtfsCrud;
+    private static GtfsCrud gtfsCrud;
 
-  @Autowired
-  GtfsCollectorConfiguration gtfsCollectorConfiguration;
+    @Autowired
+    GtfsCollectorConfiguration gtfsCollectorConfiguration;
 
-  @Autowired
-  private static GtfsCollectorService gtfsCollectorService;
+    @Autowired
+    private static GtfsCollectorService gtfsCollectorService;
 
-  public static void main(String[] args) throws InterruptedException {
-    logger.info("starting {}!", SERVICE_NAME);
-
-    ApplicationContext context = new ClassPathXmlApplicationContext(SPRING_APPLICATION_CONTEXT_FILENAME);
-    gtfsCollectorService = context.getBean(GtfsCollectorService.class);
-
-    Thread.sleep(Long.MAX_VALUE);
-  }
+    public static void main(String[] args) throws InterruptedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

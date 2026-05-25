@@ -14,8 +14,6 @@ public class SiriPersistFileService implements SiriPersistService {
 
     @Override
     public void persistShortSummary(String summary) {
-        logger.trace("persisting...");
-        fileLogger.info(summary);
-        logger.trace("          ...Done");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

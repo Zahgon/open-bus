@@ -4,45 +4,45 @@ import org.hasadna.bus.entity.gtfs.Route;
 import org.hasadna.bus.entity.gtfs.Stop;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
-
 import java.util.List;
 import java.util.Optional;
 
 @Component
 @Profile("notUsed")
 public class ReadRoutesFileLeanImpl implements ReadRoutesFile {
+
     @Override
     public Route findRouteById(String routeId) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> findLastStopCodeByRouteId(String routeId, boolean shortProcessing) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DepartureTimes findDeparturesByRouteId(String routeId) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Route> findRouteByPublishedName(String linePublishedName, Optional<String> cityInRouteName) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stop findStopByCode(String stopCode) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Stop findStopById(String stopId) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getStatus() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,119 +24,36 @@ import org.springframework.stereotype.Service;
 @Service
 @EnableScheduling
 public class GtfsCollectorService {
-  private SiriCollectorClient siriCollectorClient;
-  private GtfsRetriever gtfsRetriever;
-  private BackupCleanupService backupCleanupService;
 
-  private static LocalDate dateOfLastReschedule = LocalDate.of(2000, 1, 1);
-  private LocalDate dateOfLastDownload;
+    private SiriCollectorClient siriCollectorClient;
 
-  @Autowired
-  public GtfsCollectorService(SiriCollectorClient siriCollectorClient, GtfsRetriever gtfsRetriever,
-      BackupCleanupService backupCleanupService) {
-    this.siriCollectorClient = siriCollectorClient;
-    this.gtfsRetriever = gtfsRetriever;
-    this.backupCleanupService = backupCleanupService;
-  }
+    private GtfsRetriever gtfsRetriever;
 
-  private static Logger logger = LoggerFactory.getLogger(GtfsCollectorService.class);
+    private BackupCleanupService backupCleanupService;
 
-  public void run() {
-    run(true);
-  }
+    private static LocalDate dateOfLastReschedule = LocalDate.of(2000, 1, 1);
 
-  public void run(boolean download) {
-    try {
-      logger.info("reading gtfs file");
+    private LocalDate dateOfLastDownload;
 
-      if (GtfsCollectorConfiguration.getGtfsDownloadDisabled()) {
-        logger.info("download disabled, return without any change");
-        return;
-      }
-
-      Path pathToGtfsFile = null;
-
-      if (download) {
-        pathToGtfsFile = gtfsRetriever.retrieverGtfsFile();
-
-        try {
-          Path makatFile = gtfsRetriever.retrieveMakatFile();
-          logger.info("makat file read done - {}", makatFile.toFile().getAbsolutePath());
-        } catch (Exception ex) {
-          logger.error("absorbing exception during download of makat file", ex);
-        }
-      }
-
-      if (pathToGtfsFile == null) {
-        Path optionalOldGtfs = GtfsRetriever.findOlderGtfsFile();
-        if (optionalOldGtfs == null) {
-          throw new DownloadFailedException("failed to download gtfs file and no old gtfs file found.");
-        }
-
-        pathToGtfsFile = optionalOldGtfs;
-      }
-
-      GtfsZipFile gtfsZipFile = new GtfsZipFile(pathToGtfsFile);
-      GtfsCrud gtfsCrud = new GtfsCrud(gtfsZipFile);
-
-      GtfsDataManipulations gtfs = new GtfsDataManipulations(gtfsCrud);
-      LocalDate currentDate = LocalDate.now();
-      Collection<GtfsRecord> records = gtfs.combine(currentDate);
-      logger.info("size: {}", records.size());
-
-      SchedulingDataCreator schedulingDataCreator = new SchedulingDataCreator();
-      schedulingDataCreator.createScheduleForSiri(records, gtfs,
-          GtfsCollectorConfiguration.getSchedulesLocation(), GtfsCollectorConfiguration.getAgencies(), currentDate);
-
-      logger.info("triggering siri collector to reschedule");
-      int responseStatus = siriCollectorClient.reschedule();
-      if (responseStatus == HttpStatus.OK.value()) {
-        logger.info("successfully performed reschedule, updating dateOfLastReschedule to {}", LocalDate.now());
-        dateOfLastReschedule = LocalDate.now();
-      }
-
-    } catch (Exception e) {
-      logger.error("unhandled exception in main", e);
-
-    } finally {
-      backupCleanupService.cleanup();
-    }
-  }
-
-  @Scheduled(fixedDelayString = "${gtfs.millisecondsBetweenGtfsChecks:900000}")
-  public void scheduleGtfs() {
-    logger.info("GTFS Scheduler Started!");
-
-    if (dateOfLastDownload == null) {
-      dateOfLastDownload = GtfsCollectorConfiguration.getDateOfLastDownload();
+    @Autowired
+    public GtfsCollectorService(SiriCollectorClient siriCollectorClient, GtfsRetriever gtfsRetriever, BackupCleanupService backupCleanupService) {
+        this.siriCollectorClient = siriCollectorClient;
+        this.gtfsRetriever = gtfsRetriever;
+        this.backupCleanupService = backupCleanupService;
     }
 
-    LocalTime now = LocalTime.now();
-    LocalDate dnow = LocalDate.now();
-    logger.info("check if it is time to replace gtfs...");
-    if (now.isAfter(GtfsCollectorConfiguration.getWhenToDownload())) {
-      // do download, but only if it wasn't already done
-      if (dnow.isAfter(dateOfLastDownload)) {
-        logger.info("start retrieving GTFS of {}", dnow.toString());
+    private static Logger logger = LoggerFactory.getLogger(GtfsCollectorService.class);
 
-        // do download
-        run();
-
-        // signify that dl was done
-        dateOfLastDownload = dnow;
-
-        logger.info("updated dateOfLastDownload to {}", dateOfLastDownload);
-      } else if (dnow.isAfter(dateOfLastReschedule)) {
-        // do not download, but we must reschedule
-        // because it is another day...
-        run(false);
-      } else {
-        logger.info("gtfs was already already downloaded today");
-      }
-    } else {
-      logger.trace(" ... not yet.");
+    public void run() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    logger.trace(" sleeping {} milliseconds... ", GtfsCollectorConfiguration.getMillisecondsBetweenGtfsChecks());
-  }
+    public void run(boolean download) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Scheduled(fixedDelayString = "${gtfs.millisecondsBetweenGtfsChecks:900000}")
+    public void scheduleGtfs() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

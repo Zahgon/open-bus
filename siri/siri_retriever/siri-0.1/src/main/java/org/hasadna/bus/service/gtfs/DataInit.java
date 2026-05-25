@@ -13,17 +13,11 @@ public class DataInit {
 
     @Async
     public void initStopTimesByTripId(ReadRoutesFileImpl rrf) {
-        int total = rrf.allTrips.size();
-//        int counter = 0;
-//        for (Trip trip : rrf.allTrips) {
-//            counter = counter + 1 ;
-//            updateProgress(counter, total);
-//            initOneTrip(trip, rrf);
-//        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String updateProgress(int counter, int total) {
-        String progress = Float.toString( Math.round (counter * 100.0 / total) ) ;
+        String progress = Float.toString(Math.round(counter * 100.0 / total));
         if (progress.indexOf(".") > 0) {
             progress = progress.substring(0, progress.indexOf("."));
         }
@@ -35,9 +29,9 @@ public class DataInit {
     }
 
     private void initOneTrip(Trip trip, ReadRoutesFileImpl rrf) {
-//        List<StopTimes> st = rrf.findStopTimesAtInit(trip.tripId);
-//        if ((st != null) && !st.isEmpty()) {
-//            rrf.stopTimesByTripId.put(trip.tripId, st);
-//        }
+        //        List<StopTimes> st = rrf.findStopTimesAtInit(trip.tripId);
+        //        if ((st != null) && !st.isEmpty()) {
+        //            rrf.stopTimesByTripId.put(trip.tripId, st);
+        //        }
     }
 }

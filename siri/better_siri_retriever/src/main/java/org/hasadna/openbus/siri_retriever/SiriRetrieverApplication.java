@@ -9,6 +9,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 public class SiriRetrieverApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(SiriRetrieverApplication.class, args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

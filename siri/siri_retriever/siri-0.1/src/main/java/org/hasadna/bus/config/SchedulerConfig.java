@@ -14,12 +14,11 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.SchedulingConfigurer;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.scheduling.config.ScheduledTaskRegistrar;
-
 import java.time.Duration;
 
 @Configuration
 @EnableScheduling
-@Profile({"production", "dev", "test"})
+@Profile({ "production", "dev", "test" })
 public class SchedulerConfig implements SchedulingConfigurer {
 
     protected final Logger logger = LoggerFactory.getLogger(SchedulerConfig.class);
@@ -29,14 +28,6 @@ public class SchedulerConfig implements SchedulingConfigurer {
 
     @Override
     public void configureTasks(ScheduledTaskRegistrar scheduledTaskRegistrar) {
-        ThreadPoolTaskScheduler threadPoolTaskScheduler = new ThreadPoolTaskScheduler();
-
-        logger.info("set pool size to {}", POOL_SIZE);
-        threadPoolTaskScheduler.setPoolSize(POOL_SIZE);
-        threadPoolTaskScheduler.setThreadNamePrefix("thread-pool-task-scheduler-");
-        threadPoolTaskScheduler.setWaitForTasksToCompleteOnShutdown(false);
-        threadPoolTaskScheduler.initialize();
-
-        scheduledTaskRegistrar.setTaskScheduler(threadPoolTaskScheduler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
